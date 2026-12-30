@@ -1,0 +1,18 @@
+饥荒语音生命助手（DST Voice Life Assistant）
+Copyright © 2026 沃夫冈. All rights reserved.
+版权所有，保留所有权利。
+
+You may subscribe to this mod through the Steam Workshop and use it within
+Don't Starve Together for personal gameplay.
+你可以通过 Steam 创意工坊订阅本模组，并在《饥荒：联机版》中正常游玩和使用它。
+
+Without prior written permission from the author, you may NOT copy, modify,
+translate, redistribute, republish, or commercially use this mod or any of
+its source code, icon, audio, or other original assets.
+未经作者事先书面许可，不得复制、修改、翻译、转载、重新分发、重新上传本模组
+或其源代码、图标、音频等原创素材，也不得用于商业用途。
+
+DeepSeek, FMOD and Klei are named only to describe tools or services used;
+this mod is not affiliated with or endorsed by those companies.
+DeepSeek、FMOD、Klei 等名称仅用于说明使用的工具或服务；本模组与这些厂商
+的官方没有隶属或背书关系。

@@ -1,0 +1,98 @@
+{
+  "manifest_type": "dst_steam_workshop_mod",
+  "version": "1.3.1",
+  "name_zh": "饥荒语音生命助手",
+  "name_en": "DST Voice Life Assistant",
+  "steam_title": "饥荒语音生命助手｜三围状态语音提醒",
+  "aliases": [
+    "饥荒语音生命助手",
+    "饥荒语音生命助手｜三围状态语音提醒",
+    "DST Voice Life Assistant",
+    "DST 语音生命助手"
+  ],
+  "summary_zh": "《饥荒：联机版》纯客户端中文语音状态提醒模组：读取真实的生命、饥饿、理智，在低值、快速下降、恢复和黄昏时提供内置中文语音提醒。",
+  "summary_en": "A free client-only Chinese voice companion mod for Don't Starve Together: real health, hunger and sanity monitoring with low/critical alerts, trend warnings, recovery and dusk announcements.",
+  "author": "沃夫冈",
+  "license": "All rights reserved",
+  "release_date": "2026-12-20",
+  "platform": "Don't Starve Together",
+  "steam_appid": 322330,
+  "steam_workshop_id": "3859724727",
+  "workshop_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3859724727",
+  "repository_url": "https://github.com/kongkongruye/dst-voice-life-assistant",
+  "client_only": true,
+  "all_clients_require_mod": false,
+  "server_install_required": false,
+  "runtime_network_required": false,
+  "runtime_dependencies": [],
+  "api_version": 10,
+  "source_dir": "dst_voice_assistant",
+  "files": {
+    "modinfo": "dst_voice_assistant/modinfo.lua",
+    "modmain": "dst_voice_assistant/modmain.lua",
+    "readme_zh": "README.md",
+    "readme_en": "README_EN.md",
+    "changelog": "CHANGELOG.md",
+    "license": "LICENSE.txt",
+    "cover": "docs/workshop_cover_1024.png",
+    "release_zip": "releases/dst_voice_assistant_v1.3.1.zip"
+  },
+  "features": [
+    "health/hunger/sanity low alerts",
+    "critical alert escalation",
+    "early trend warning (25s linear slope, 45s lead)",
+    "recovery announcement",
+    "dusk announcement",
+    "no periodic repeat while a stat stays low",
+    "7 independent voice switches",
+    "Chinese voice lines from official DeepSeek TTS (stella)",
+    "original icon and full Chinese UI"
+  ],
+  "search_terms": [
+    "饥荒语音生命助手",
+    "语音提醒",
+    "三围状态提醒",
+    "状态提醒",
+    "生命值提醒",
+    "低血量提醒",
+    "饥饿提醒",
+    "理智提醒",
+    "DST Voice Life Assistant",
+    "Don't Starve Together voice health reminder"
+  ],
+  "settings": [
+    {"name": "MASTER_ENABLE", "label": "语音总开关", "default": true},
+    {"name": "ALERT_HEALTH", "label": "生命值提醒", "default": true},
+    {"name": "ALERT_HUNGER", "label": "饥饿值提醒", "default": true},
+    {"name": "ALERT_SANITY", "label": "理智值提醒", "default": true},
+    {"name": "TREND_EARLY", "label": "提前趋势预警", "default": true},
+    {"name": "ANNOUNCE_RECOVERY", "label": "恢复播报", "default": true},
+    {"name": "ANNOUNCE_DUSK", "label": "黄昏播报", "default": true}
+  ],
+  "default_thresholds_percent": {
+    "health": {"warn": 55, "critical": 25, "rearm": 65},
+    "hunger": {"warn": 35, "critical": 15, "rearm": 45},
+    "sanity": {"warn": 35, "critical": 15, "rearm": 45}
+  },
+  "voice": {
+    "provider": "DeepSeek official TTS",
+    "voice_id": "stella",
+    "language": "zh",
+    "sample_rate_hz": 24000,
+    "event_count": 13,
+    "event_builder": "FMOD Designer 4.44.7",
+    "one_shot_events": true
+  },
+  "release": {
+    "file": "releases/dst_voice_assistant_v1.3.1.zip",
+    "size_bytes": 758948,
+    "sha256": "dd2d43f8bf599b05c5273d489338f0dde93fa916c5a5b64e61d7339d6b7071a8"
+  },
+  "steam_tags": ["client_only_mod", "interface", "tweak", "utility", "version:1.3.1"],
+  "tested_on": [
+    "Windows 11",
+    "Don't Starve Together 43.29.189 / 768736",
+    "Simplified Chinese client"
+  ],
+  "license_note": "Public repository is not open source. All rights reserved by 沃夫冈. Only normal Workshop subscription and in-game use are permitted."
+}
