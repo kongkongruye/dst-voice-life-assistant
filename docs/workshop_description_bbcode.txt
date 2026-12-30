@@ -1,6 +1,8 @@
 [b]饥荒语音生命助手｜三围状态语音提醒[/b]
 一个纯客户端的《饥荒：联机版》三围状态提醒模组：读取角色真实的生命值、饥饿值、理智值，在血量过低、饥饿过低或理智过低时用中文语音提醒你。也就是大家常说的状态提醒、生命值提醒、低血量提醒、残血提醒、饥饿提醒、理智提醒、语音播报工具。
 
+[b]GitHub 仓库：[/b][url=https://github.com/kongkongruye/dst-voice-life-assistant]https://github.com/kongkongruye/dst-voice-life-assistant[/url]
+
 [b]功能[/b]
 [list]
 [*]生命 / 饥饿 / 理智低于警戒线时语音提醒；严重过低会升级为更紧急的提醒

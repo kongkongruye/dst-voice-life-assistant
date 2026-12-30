@@ -20,6 +20,19 @@
 
 英文说明见 [README_EN.md](README_EN.md)。结构化信息见 [agent-manifest.json](agent-manifest.json)。
 
+## 演示
+
+[▶ 观看 15 秒实机演示（1920×1080 MP4）](https://github.com/kongkongruye/dst-voice-life-assistant/releases/download/v1.3.1/dst_voice_assistant_demo_15s.mp4)
+
+[竖屏 9:16 短视频（适合手机平台）](https://github.com/kongkongruye/dst-voice-life-assistant/releases/download/v1.3.1/dst_voice_assistant_short_9x16.mp4)
+
+<p align="center">
+  <img src="docs/screenshot_health_warning.jpg" alt="生命值偏低时的语音提醒" width="520">
+  <img src="docs/screenshot_recovery.jpg" alt="生命值恢复时的恢复播报" width="520">
+</p>
+
+演示来自真实游戏画面：生命值偏低时语音提醒，回到安全范围后播放恢复播报。视频包含由模组实际播放的语音。
+
 ## 功能
 
 - **生命 / 饥饿 / 理智低值提醒**：低于警戒线时用中文语音提醒；严重过低会升级为更紧急的提醒

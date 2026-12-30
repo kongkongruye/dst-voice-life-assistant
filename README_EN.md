@@ -23,6 +23,19 @@
 
 [中文说明](README.md) · [agent-manifest.json](agent-manifest.json) · [CHANGELOG.md](CHANGELOG.md)
 
+## Demo
+
+[▶ Watch the 15-second gameplay demo (1920×1080 MP4)](https://github.com/kongkongruye/dst-voice-life-assistant/releases/download/v1.3.1/dst_voice_assistant_demo_15s.mp4)
+
+[Download the 9:16 vertical short](https://github.com/kongkongruye/dst-voice-life-assistant/releases/download/v1.3.1/dst_voice_assistant_short_9x16.mp4)
+
+<p align="center">
+  <img src="docs/screenshot_health_warning.jpg" alt="Voice warning at low health" width="520">
+  <img src="docs/screenshot_recovery.jpg" alt="Recovery announcement" width="520">
+</p>
+
+Real gameplay footage with the mod's actual voice lines: a low-health warning followed by a recovery announcement.
+
 ## Features
 
 - Chinese voice alert when Health, Hunger or Sanity falls below the warning line
