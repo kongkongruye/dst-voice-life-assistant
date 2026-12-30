@@ -18,6 +18,7 @@
 | GitHub repository | [kongkongruye/dst-voice-life-assistant](https://github.com/kongkongruye/dst-voice-life-assistant) |
 | Project page | [Official landing page](https://kongkongruye.github.io/dst-voice-life-assistant/) |
 | Devlog | [Building the DST Voice Life Assistant (Chinese)](https://kongkongruye.github.io/posts/dst-voice-life-assistant/) |
+| FAQ | [Official page FAQ (Chinese)](https://kongkongruye.github.io/dst-voice-life-assistant/#faq) |
 | Mod title | 饥荒语音生命助手｜三围状态语音提醒 |
 | Type | Client-only / voice alerts / utility |
 | Release zip | [dst_voice_assistant_v1.3.1.zip](releases/dst_voice_assistant_v1.3.1.zip) |

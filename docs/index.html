@@ -78,6 +78,71 @@
   }
   </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "会不会在低值时一直重复念？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会。连续两次 0.5 秒采样都低于阈值才触发；每次跌破只播一次，继续降到严重线再升级一次；回到安全线以上才重新准备下一次提醒。趋势预警有 90 秒冷却，所有提醒也都能在设置里单独关闭。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "需要服务器或其他玩家安装吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不需要。模组只在你的客户端生效，不修改角色数值、物品或游戏规则。服务器和其他玩家不安装也不影响你使用；其他玩家想听到提醒才需要各自订阅。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "和 Combined Status、Insight 冲突吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "已在 Windows 11、简中客户端 43.29.189 中与 Combined Status 1.9.8、Insight 6.0.7 同开测试过启动，日志没有 Lua/Script 错误。没有和所有模组逐个穷举测试；如果遇到冲突，欢迎发 Issue 或在工坊留言。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "支持所有角色和角色模组吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "它读取游戏内生命、饥饿、理智的实时百分比，不依赖某个角色的最大生命值。标准角色共用同一套百分比逻辑；实际只在部分角色与环境中实测过，角色模组和所有组合没有系统测试，遇到问题欢迎反馈。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "可以调音量吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "当前 v1.3.1 有 7 项语音开关，但还没有游戏内音量档位；所有提示音做了统一的响度处理。音量控制和快捷静音是后续候选功能，会根据玩家反馈决定是否加入。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "语音会联网或运行时调用 AI 吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会。语音是预先用 DeepSeek 官方 TTS（stella）合成的，游戏运行时不需要联网，也不需要 Python 或常驻后台脚本；模组只读取客户端三围百分比并播放内置 FMOD 音频。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "怎么更新和卸载？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "通过 Steam 创意工坊订阅的版本由 Steam 自动更新；要卸载，在游戏「模组」界面取消启用，或取消工坊订阅。手动 zip 版本不会自动更新，需要替换或删除 mods/dst_voice_assistant 文件夹。"
+        }
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       color-scheme: dark;
@@ -372,6 +437,28 @@
       color: rgba(183, 210, 200, .74); font-size: 12px; line-height: 1.7;
     }
 
+    .faq-grid { display: grid; gap: 12px; max-width: 920px; margin: 0 auto; }
+    .faq-item {
+      border: 1px solid var(--line-soft); border-radius: 18px;
+      background: rgba(5, 24, 29, .62); overflow: hidden;
+    }
+    .faq-item summary {
+      position: relative; display: block; cursor: pointer; list-style: none;
+      padding: 19px 58px 19px 22px; color: var(--cream);
+      font-size: 17px; font-weight: 700; line-height: 1.5;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+"; position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+      color: var(--gold); font-family: var(--serif); font-size: 25px; font-weight: 400; line-height: 1;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item summary:hover { color: var(--gold-bright); }
+    .faq-a { padding: 0 22px 20px; color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .faq-a p { margin: 0; }
+    .faq-a p + p { margin-top: 8px; }
+    .faq-more { margin: 22px 0 0; text-align: center; color: rgba(183, 210, 200, .74); font-size: 13px; }
+
     .source-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
     .link-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .link-pill {
@@ -467,6 +554,7 @@
         <a href="#features">功能</a>
         <a href="#screenshots">截图</a>
         <a href="#install">安装</a>
+        <a href="#faq">问答</a>
         <a href="#source">GitHub</a>
         <a class="btn btn-primary btn-small" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3859724727" target="_blank" rel="noopener noreferrer">工坊订阅</a>
       </nav>
@@ -693,6 +781,47 @@
             <p class="note">语音由 DeepSeek 官方 TTS（stella）合成；13 组 FMOD 事件库和音频均由本项目自行制作，不包含其他模组的语音或事件文件。</p>
           </aside>
         </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="wrap">
+        <div class="section-head center">
+          <span class="kicker">FAQ</span>
+          <h2>还有几个常见问题</h2>
+          <p>关于重复播报、兼容性、音量，以及它到底会不会联网。</p>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>会不会在低值时一直重复念？</summary>
+            <div class="faq-a"><p>不会。连续两次 0.5 秒采样都低于阈值才触发；每次跌破只播一次，继续降到严重线再升级一次；回到安全线以上才重新准备下一次提醒。趋势预警有 90 秒冷却，所有提醒也都能在设置里单独关闭。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>需要服务器或其他玩家安装吗？</summary>
+            <div class="faq-a"><p>不需要。模组只在你的客户端生效，不修改角色数值、物品或游戏规则。服务器和其他玩家不安装也不影响你使用；其他玩家想听到提醒才需要各自订阅。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>和 Combined Status、Insight 冲突吗？</summary>
+            <div class="faq-a"><p>已在 Windows 11、简中客户端 43.29.189 中与 Combined Status 1.9.8、Insight 6.0.7 同开测试过启动，日志没有 Lua/Script 错误。没有和所有模组逐个穷举测试；如果遇到冲突，欢迎发 Issue 或在工坊留言。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>支持所有角色和角色模组吗？</summary>
+            <div class="faq-a"><p>它读取游戏内生命、饥饿、理智的实时百分比，不依赖某个角色的最大生命值。标准角色共用同一套百分比逻辑；实际只在部分角色与环境中实测过，角色模组和所有组合没有系统测试，遇到问题欢迎反馈。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>可以调音量吗？</summary>
+            <div class="faq-a"><p>当前 v1.3.1 有 7 项语音开关，但还没有游戏内音量档位；所有提示音做了统一的响度处理。音量控制和快捷静音是后续候选功能，会根据玩家反馈决定是否加入。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>语音会联网或运行时调用 AI 吗？</summary>
+            <div class="faq-a"><p>不会。语音是预先用 DeepSeek 官方 TTS（stella）合成的，游戏运行时不需要联网，也不需要 Python 或常驻后台脚本；模组只读取客户端三围百分比并播放内置 FMOD 音频。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>怎么更新和卸载？</summary>
+            <div class="faq-a"><p>通过 Steam 创意工坊订阅的版本由 Steam 自动更新；要卸载，在游戏「模组」界面取消启用，或取消工坊订阅。手动 zip 版本不会自动更新，需要替换或删除 <code>mods/dst_voice_assistant</code> 文件夹。</p></div>
+          </details>
+        </div>
+        <p class="faq-more">还有问题？到 <a href="https://github.com/kongkongruye/dst-voice-life-assistant/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 留言，或查看 <a href="https://kongkongruye.github.io/posts/dst-voice-life-assistant/" target="_blank" rel="noopener noreferrer">制作记录</a>。</p>
       </div>
     </section>
 
