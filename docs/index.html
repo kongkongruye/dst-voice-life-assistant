@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>饥荒语音生命助手 — 饥荒：联机版纯客户端中文语音提醒模组</title>
-  <meta name="description" content="《饥荒：联机版》纯客户端中文语音提醒模组：生命、饥饿、理智过低时会用中文语音提醒，支持提前趋势预警、恢复播报和黄昏播报，7 项开关，免费订阅，无需服务器安装。">
+  <meta name="description" content="《饥荒：联机版》纯客户端中文语音提醒模组：生命、饥饿、理智过低时会用中文语音提醒，支持提前趋势预警、恢复播报和黄昏播报，7 项开关，可在线试听 6 段语音，免费订阅，无需服务器安装。">
   <meta name="keywords" content="饥荒语音生命助手,饥荒联机版模组,饥荒语音提醒,低血量提醒,状态提醒,DST mod,Don't Starve Together voice assistant">
   <meta name="author" content="沃夫冈">
   <meta name="theme-color" content="#04151a">
@@ -307,6 +307,32 @@
     }
     .video-links a { color: var(--mint); }
 
+    .voices { padding-top: 72px; }
+    .voice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .voice-card {
+      --accent: var(--mint);
+      display: flex; flex-direction: column; gap: 12px; min-height: 210px;
+      padding: 22px 20px 20px; border-radius: 20px;
+      background: rgba(5, 24, 29, .7); border: 1px solid var(--line-soft);
+      border-top: 2px solid var(--accent);
+    }
+    .voice-card.health { --accent: var(--coral); }
+    .voice-card.hunger { --accent: #f0c266; }
+    .voice-card.sanity { --accent: var(--mint); }
+    .voice-card.trend { --accent: #9acbff; }
+    .voice-card.recovery { --accent: var(--mint); }
+    .voice-card.dusk { --accent: var(--gold); }
+    .voice-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .voice-tag {
+      padding: 5px 10px; border-radius: 999px; color: var(--accent);
+      font-size: 12px; font-weight: 800; letter-spacing: .04em;
+      background: rgba(255, 255, 255, .035); border: 1px solid var(--line-soft);
+    }
+    .voice-dur { color: rgba(183, 210, 200, .65); font-size: 12px; white-space: nowrap; }
+    .voice-quote { flex: 1; margin: 0; color: var(--cream); font-size: 16px; font-weight: 600; line-height: 1.8; }
+    .voice-audio { width: 100%; height: 40px; margin-top: 2px; }
+    .voice-note { margin: 20px 0 0; color: rgba(183, 210, 200, .7); font-size: 13px; line-height: 1.75; text-align: center; }
+
     .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .shot {
       margin: 0; overflow: hidden; border-radius: 22px;
@@ -387,6 +413,7 @@
       .hero-art { order: 2; }
       .cover-frame { width: min(100%, 400px); }
       .features { grid-template-columns: 1fr 1fr; }
+      .voice-grid { grid-template-columns: 1fr 1fr; }
       .install-grid, .source-grid { grid-template-columns: 1fr; }
       .section { padding: 68px 0; }
     }
@@ -416,6 +443,9 @@
     @media (max-width: 360px) {
       h1 { font-size: 38px; }
     }
+    @media (max-width: 620px) {
+      .voice-grid { grid-template-columns: 1fr; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -433,6 +463,7 @@
       </a>
       <nav class="nav-links" aria-label="页面导航">
         <a href="#demo">演示</a>
+        <a href="#voices">试听</a>
         <a href="#features">功能</a>
         <a href="#screenshots">截图</a>
         <a href="#install">安装</a>
@@ -549,7 +580,51 @@
           <a href="demo_15s.mp4">下载横版 MP4（1080p60）</a>
           <a href="https://github.com/kongkongruye/dst-voice-life-assistant/releases/download/v1.3.1/dst_voice_assistant_short_9x16.mp4">下载 9:16 竖屏版</a>
           <a href="https://github.com/kongkongruye/dst-voice-life-assistant/releases/tag/v1.3.1">GitHub Release</a>
+          <a href="#voices">♪ 试听更多语音</a>
         </div>
+      </div>
+    </section>
+
+    <section class="section voices" id="voices">
+      <div class="wrap">
+        <div class="section-head center">
+          <span class="kicker">VOICE PREVIEW</span>
+          <h2>先听听它的声音</h2>
+          <p>6 段试听来自模组实际使用的语音母带，覆盖低值、严重、趋势、恢复和黄昏提醒。<br>完整 13 条语音都在模组内。</p>
+        </div>
+        <div class="voice-grid">
+          <article class="voice-card health">
+            <div class="voice-meta"><span class="voice-tag">生命值 · 普通提醒</span><span class="voice-dur">3.8 秒</span></div>
+            <p class="voice-quote">“注意，生命值偏低，注意回血，别硬拼。”</p>
+            <audio class="voice-audio" data-sample controls preload="metadata" src="audio/health_warn.mp3" aria-label="试听：注意，生命值偏低，注意回血，别硬拼。"></audio>
+          </article>
+          <article class="voice-card hunger">
+            <div class="voice-meta"><span class="voice-tag">饥饿值 · 严重提醒</span><span class="voice-dur">3.8 秒</span></div>
+            <p class="voice-quote">“警告，饥饿值严重偏低，快吃点东西。”</p>
+            <audio class="voice-audio" data-sample controls preload="metadata" src="audio/hunger_crit.mp3" aria-label="试听：警告，饥饿值严重偏低，快吃点东西。"></audio>
+          </article>
+          <article class="voice-card sanity">
+            <div class="voice-meta"><span class="voice-tag">理智值 · 普通提醒</span><span class="voice-dur">3.5 秒</span></div>
+            <p class="voice-quote">“注意，理智值偏低，当心暗影怪。”</p>
+            <audio class="voice-audio" data-sample controls preload="metadata" src="audio/sanity_warn.mp3" aria-label="试听：注意，理智值偏低，当心暗影怪。"></audio>
+          </article>
+          <article class="voice-card trend">
+            <div class="voice-meta"><span class="voice-tag">趋势预警 · 生命值</span><span class="voice-dur">5.0 秒</span></div>
+            <p class="voice-quote">“注意，生命值正在快速下降，小心，注意躲开伤害。”</p>
+            <audio class="voice-audio" data-sample controls preload="metadata" src="audio/health_early.mp3" aria-label="试听：注意，生命值正在快速下降，小心，注意躲开伤害。"></audio>
+          </article>
+          <article class="voice-card recovery">
+            <div class="voice-meta"><span class="voice-tag">恢复播报 · 饥饿值</span><span class="voice-dur">2.2 秒</span></div>
+            <p class="voice-quote">“饥饿值已经回到安全范围。”</p>
+            <audio class="voice-audio" data-sample controls preload="metadata" src="audio/hunger_recovered.mp3" aria-label="试听：饥饿值已经回到安全范围。"></audio>
+          </article>
+          <article class="voice-card dusk">
+            <div class="voice-meta"><span class="voice-tag">黄昏播报</span><span class="voice-dur">2.6 秒</span></div>
+            <p class="voice-quote">“天快黑了，记得待在光里。”</p>
+            <audio class="voice-audio" data-sample controls preload="metadata" src="audio/dusk_warn.mp3" aria-label="试听：天快黑了，记得待在光里。"></audio>
+          </article>
+        </div>
+        <p class="voice-note">网页试听是同批 DeepSeek TTS（stella）语音转码的 MP3；游戏内由模组自建 FMOD 事件库播放，音色和内容一致。</p>
       </div>
     </section>
 
@@ -663,5 +738,17 @@
       <p class="disclaimer">Don't Starve Together、Klei、Steam、Valve、DeepSeek、FMOD 等名称仅用于说明平台或工具。本模组为独立作品，与上述公司无隶属或官方背书关系。</p>
     </div>
   </footer>
+  <script>
+    (() => {
+      const samples = Array.from(document.querySelectorAll('audio[data-sample]'));
+      for (const audio of samples) {
+        audio.addEventListener('play', () => {
+          for (const other of samples) {
+            if (other !== audio && !other.paused) other.pause();
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

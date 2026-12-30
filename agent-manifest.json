@@ -31,6 +31,50 @@
       "docs/screenshot_recovery.jpg"
     ]
   },
+  "voice_previews": [
+    {
+      "id": "health_warn",
+      "label": "生命值 · 普通提醒",
+      "text": "注意，生命值偏低，注意回血，别硬拼。",
+      "file": "docs/audio/health_warn.mp3",
+      "duration_seconds": 3.8
+    },
+    {
+      "id": "hunger_crit",
+      "label": "饥饿值 · 严重提醒",
+      "text": "警告，饥饿值严重偏低，快吃点东西。",
+      "file": "docs/audio/hunger_crit.mp3",
+      "duration_seconds": 3.76
+    },
+    {
+      "id": "sanity_warn",
+      "label": "理智值 · 普通提醒",
+      "text": "注意，理智值偏低，当心暗影怪。",
+      "file": "docs/audio/sanity_warn.mp3",
+      "duration_seconds": 3.48
+    },
+    {
+      "id": "health_early",
+      "label": "趋势预警 · 生命值",
+      "text": "注意，生命值正在快速下降，小心，注意躲开伤害。",
+      "file": "docs/audio/health_early.mp3",
+      "duration_seconds": 4.96
+    },
+    {
+      "id": "hunger_recovered",
+      "label": "恢复播报 · 饥饿值",
+      "text": "饥饿值已经回到安全范围。",
+      "file": "docs/audio/hunger_recovered.mp3",
+      "duration_seconds": 2.24
+    },
+    {
+      "id": "dusk_warn",
+      "label": "黄昏播报",
+      "text": "天快黑了，记得待在光里。",
+      "file": "docs/audio/dusk_warn.mp3",
+      "duration_seconds": 2.6
+    }
+  ],
   "client_only": true,
   "all_clients_require_mod": false,
   "server_install_required": false,

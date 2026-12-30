@@ -3,7 +3,7 @@
 
 [b]GitHub 仓库：[/b][url=https://github.com/kongkongruye/dst-voice-life-assistant]https://github.com/kongkongruye/dst-voice-life-assistant[/url]
 
-[b]项目主页（15 秒实机演示与实机截图）：[/b][url=https://kongkongruye.github.io/dst-voice-life-assistant/]https://kongkongruye.github.io/dst-voice-life-assistant/[/url]
+[b]项目主页（15 秒实机演示、6 段语音试听与实机截图）：[/b][url=https://kongkongruye.github.io/dst-voice-life-assistant/]https://kongkongruye.github.io/dst-voice-life-assistant/[/url]
 
 [b]功能[/b]
 [list]

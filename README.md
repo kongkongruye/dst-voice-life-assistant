@@ -27,6 +27,8 @@
 
 [竖屏 9:16 短视频（适合手机平台）](https://github.com/kongkongruye/dst-voice-life-assistant/releases/download/v1.3.1/dst_voice_assistant_short_9x16.mp4)
 
+[♪ 在线试听 6 段语音（官方主页）](https://kongkongruye.github.io/dst-voice-life-assistant/#voices)
+
 <p align="center">
   <img src="docs/screenshot_health_warning.jpg" alt="生命值偏低时的语音提醒" width="520">
   <img src="docs/screenshot_recovery.jpg" alt="生命值恢复时的恢复播报" width="520">

@@ -30,6 +30,8 @@
 
 [Download the 9:16 vertical short](https://github.com/kongkongruye/dst-voice-life-assistant/releases/download/v1.3.1/dst_voice_assistant_short_9x16.mp4)
 
+[♪ Listen to 6 voice samples on the official page](https://kongkongruye.github.io/dst-voice-life-assistant/#voices)
+
 <p align="center">
   <img src="docs/screenshot_health_warning.jpg" alt="Voice warning at low health" width="520">
   <img src="docs/screenshot_recovery.jpg" alt="Recovery announcement" width="520">
