@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>饥荒语音生命助手 — 饥荒：联机版纯客户端中文语音提醒模组</title>
+  <meta name="description" content="《饥荒：联机版》纯客户端中文语音提醒模组：生命、饥饿、理智过低时会用中文语音提醒，支持提前趋势预警、恢复播报和黄昏播报，7 项开关，免费订阅，无需服务器安装。">
+  <meta name="keywords" content="饥荒语音生命助手,饥荒联机版模组,饥荒语音提醒,低血量提醒,状态提醒,DST mod,Don't Starve Together voice assistant">
+  <meta name="author" content="沃夫冈">
+  <meta name="theme-color" content="#04151a">
+  <link rel="canonical" href="https://kongkongruye.github.io/dst-voice-life-assistant/">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="饥荒语音生命助手">
+  <meta property="og:title" content="饥荒语音生命助手 — 听声音，知状态，活下去。">
+  <meta property="og:description" content="《饥荒：联机版》纯客户端中文语音提醒模组。低血量、低饥饿、低理智时会开口提醒你；免费订阅，7 项开关，无需服务器安装。">
+  <meta property="og:url" content="https://kongkongruye.github.io/dst-voice-life-assistant/">
+  <meta property="og:image" content="https://kongkongruye.github.io/dst-voice-life-assistant/og_1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="饥荒语音生命助手：听声音，知状态，活下去。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="饥荒语音生命助手 — 饥荒：联机版纯客户端中文语音提醒模组">
+  <meta name="twitter:description" content="低血量、低饥饿、低理智时会开口提醒你。免费、纯客户端、7 项开关。">
+  <meta name="twitter:image" content="https://kongkongruye.github.io/dst-voice-life-assistant/og_1200x630.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "饥荒语音生命助手",
+        "alternateName": ["DST Voice Life Assistant", "饥荒语音生命助手｜三围状态语音提醒"],
+        "description": "《饥荒：联机版》纯客户端中文语音提醒模组：读取角色真实的生命、饥饿、理智，在低值、快速下降、恢复和黄昏时提供中文语音提醒。",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Windows 11 (Don't Starve Together client)",
+        "softwareVersion": "1.3.1",
+        "inLanguage": "zh-CN",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://kongkongruye.github.io/dst-voice-life-assistant/",
+        "sameAs": [
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=3859724727",
+          "https://github.com/kongkongruye/dst-voice-life-assistant"
+        ],
+        "downloadUrl": "https://github.com/kongkongruye/dst-voice-life-assistant/releases/download/v1.3.1/dst_voice_assistant_v1.3.1.zip",
+        "screenshot": [
+          "https://kongkongruye.github.io/dst-voice-life-assistant/screenshot_health_warning.jpg",
+          "https://kongkongruye.github.io/dst-voice-life-assistant/screenshot_recovery.jpg"
+        ],
+        "copyrightHolder": {
+          "@type": "Person",
+          "name": "沃夫冈"
+        },
+        "copyrightYear": 2026
+      },
+      {
+        "@type": "VideoObject",
+        "name": "饥荒语音生命助手 15 秒实机演示",
+        "description": "真实游戏画面与模组实际播放的语音：生命值偏低时提醒，回到安全范围后播报恢复。",
+        "thumbnailUrl": [
+          "https://kongkongruye.github.io/dst-voice-life-assistant/screenshot_health_warning.jpg"
+        ],
+        "uploadDate": "2026-12-30",
+        "duration": "PT15S",
+        "inLanguage": "zh-CN",
+        "contentUrl": "https://github.com/kongkongruye/dst-voice-life-assistant/releases/download/v1.3.1/dst_voice_assistant_demo_15s.mp4"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #04151a;
+      --bg-deep: #031015;
+      --panel: rgba(7, 31, 36, .78);
+      --panel-2: rgba(8, 40, 44, .66);
+      --line: rgba(234, 202, 123, .24);
+      --line-soft: rgba(151, 209, 191, .16);
+      --gold: #eeca7b;
+      --gold-bright: #f5d996;
+      --gold-deep: #d19f4f;
+      --cream: #f9f3dd;
+      --muted: #b7d2c8;
+      --mint: #82e0bb;
+      --teal: #73d0bb;
+      --coral: #ff8979;
+      --radius: 24px;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .35);
+      --max: 1120px;
+      --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      --sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--cream);
+      background:
+        radial-gradient(1100px 620px at 82% -12%, rgba(23, 94, 88, .48), transparent 62%),
+        radial-gradient(900px 500px at -10% 18%, rgba(238, 202, 123, .08), transparent 62%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--mint); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ::selection { background: rgba(238, 202, 123, .32); color: #fff; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .skip {
+      position: absolute; left: -999px; top: 8px; z-index: 99;
+      padding: 10px 16px; border-radius: 10px; color: #1b1409; background: var(--gold);
+    }
+    .skip:focus { left: 12px; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(3, 16, 21, .82);
+      border-bottom: 1px solid var(--line-soft);
+      backdrop-filter: blur(18px);
+    }
+    .nav {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      color: var(--cream); font-weight: 700; letter-spacing: .02em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(238, 202, 123, .38); }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; }
+    .nav-links a:not(.btn) { color: var(--muted); }
+    .nav-links a:not(.btn):hover { color: var(--cream); text-decoration: none; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 0 22px; border-radius: 999px;
+      font-weight: 800; font-size: 15px; line-height: 1.2; letter-spacing: .01em;
+      border: 1px solid transparent; text-decoration: none;
+      transition: transform .18s ease, filter .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn:focus-visible, a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+    .btn-primary {
+      color: #21170a;
+      background: linear-gradient(135deg, #f6dda2, #e6ba66 58%, #d09b49);
+      box-shadow: 0 12px 34px rgba(222, 172, 86, .22);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-ghost {
+      color: var(--cream); background: rgba(10, 42, 45, .5);
+      border-color: var(--line-soft);
+    }
+    .btn-ghost:hover { border-color: var(--line); background: rgba(15, 56, 58, .62); }
+    .btn-small { min-height: 38px; padding: 0 16px; font-size: 13px; }
+
+    .hero { position: relative; overflow: hidden; padding: 76px 0 94px; }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; pointer-events: none; border-radius: 50%;
+      filter: blur(10px);
+    }
+    .hero::before {
+      width: 560px; height: 560px; right: -190px; top: -140px;
+      background: radial-gradient(circle, rgba(238, 202, 123, .15), transparent 68%);
+    }
+    .hero::after {
+      width: 520px; height: 520px; left: -240px; bottom: -240px;
+      background: radial-gradient(circle, rgba(115, 208, 187, .14), transparent 70%);
+    }
+    .hero-grid {
+      position: relative; z-index: 1; display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: 44px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border-radius: 999px;
+      color: #dcece2; font-size: 13px; font-weight: 700; letter-spacing: .1em;
+      background: rgba(3, 20, 24, .62); border: 1px solid var(--line);
+    }
+    .eyebrow .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--coral);
+      box-shadow: 0 0 0 4px rgba(255, 137, 121, .13);
+    }
+    h1 {
+      margin: 22px 0 14px;
+      font-family: var(--serif); font-weight: 900;
+      font-size: clamp(42px, 5.2vw, 72px); line-height: 1.08; letter-spacing: .02em;
+      white-space: nowrap;
+      color: var(--gold);
+    }
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      h1 {
+        background: linear-gradient(180deg, #fff4d2 0%, #efcd87 47%, #c59243 100%);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+        filter: drop-shadow(0 8px 20px rgba(0, 0, 0, .38));
+      }
+    }
+    .tagline {
+      margin: 0 0 18px; font-family: var(--serif); font-weight: 700;
+      font-size: clamp(22px, 2.5vw, 31px); line-height: 1.4; color: var(--gold-bright);
+      letter-spacing: .04em;
+    }
+    .lede { max-width: 35rem; margin: 0; color: #d6e7e0; font-size: 17px; line-height: 1.9; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 20px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; padding: 0; margin: 0; list-style: none; }
+    .chips li {
+      padding: 7px 13px; border-radius: 999px; font-size: 13px; color: var(--muted);
+      background: rgba(7, 31, 36, .7); border: 1px solid var(--line-soft);
+    }
+    .trust-note { margin: 16px 0 0; color: rgba(183, 210, 200, .76); font-size: 13px; }
+
+    .hero-art { position: relative; display: flex; justify-content: center; }
+    .hero-art::before {
+      content: ""; position: absolute; inset: 6% 2%;
+      background: radial-gradient(circle, rgba(244, 191, 93, .28), rgba(46, 141, 130, .14) 45%, transparent 70%);
+      filter: blur(44px);
+    }
+    .cover-frame {
+      position: relative; width: min(100%, 460px); padding: 10px; border-radius: 38px;
+      background: linear-gradient(145deg, rgba(255, 227, 157, .68), rgba(255, 227, 157, .05) 34%, rgba(115, 208, 187, .22));
+      box-shadow: 0 34px 100px rgba(0, 0, 0, .5);
+    }
+    .cover-frame img { width: 100%; height: auto; border-radius: 30px; }
+
+    .section { padding: 84px 0; scroll-margin-top: 84px; }
+    .section-head { max-width: 760px; margin-bottom: 36px; }
+    .section-head.center { margin-inline: auto; text-align: center; }
+    .kicker {
+      display: inline-block; margin-bottom: 10px; color: var(--gold);
+      font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .section-head h2 {
+      margin: 0 0 12px; font-family: var(--serif); font-weight: 900;
+      font-size: clamp(30px, 4vw, 46px); line-height: 1.28; letter-spacing: .02em;
+      color: var(--cream);
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.85; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .stat-card {
+      --accent: var(--coral);
+      position: relative; overflow: hidden; padding: 26px 24px 24px;
+      border-radius: var(--radius); border: 1px solid var(--line-soft);
+      background: linear-gradient(180deg, rgba(11, 45, 49, .9), rgba(5, 23, 28, .88));
+      box-shadow: 0 16px 50px rgba(0, 0, 0, .22);
+    }
+    .stat-card::before {
+      content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px;
+      background: var(--accent); opacity: .92;
+    }
+    .stat-card.hunger { --accent: #f0c266; }
+    .stat-card.sanity { --accent: var(--mint); }
+    .stat-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .stat-name { font-size: 20px; font-weight: 700; color: var(--cream); }
+    .stat-threshold { font-family: var(--serif); font-weight: 900; font-size: 34px; color: var(--accent); }
+    .meter { height: 8px; margin: 18px 0 16px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+    .meter span {
+      display: block; height: 100%; width: var(--w); border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), rgba(255, 255, 255, .42));
+    }
+    .stat-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .feature {
+      padding: 22px 22px 20px; border-radius: 20px;
+      background: rgba(5, 24, 29, .62); border: 1px solid var(--line-soft);
+    }
+    .feature .num { color: var(--gold); font-family: var(--serif); font-size: 14px; letter-spacing: .12em; opacity: .82; }
+    .feature h3 { margin: 10px 0 8px; color: var(--cream); font-size: 18px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+
+    .demo {
+      background: linear-gradient(180deg, rgba(7, 34, 39, .68), rgba(4, 21, 26, .2));
+      border-block: 1px solid var(--line-soft);
+    }
+    .video-shell {
+      max-width: 980px; margin: 0 auto; padding: 10px; border-radius: 26px;
+      background: rgba(1, 9, 12, .72); border: 1px solid rgba(234, 202, 123, .22);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .45);
+    }
+    .video-shell video {
+      display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+      border-radius: 18px; background: #000;
+    }
+    .video-links {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px;
+      margin-top: 20px; font-size: 14px; color: var(--muted);
+    }
+    .video-links a { color: var(--mint); }
+
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .shot {
+      margin: 0; overflow: hidden; border-radius: 22px;
+      background: rgba(5, 24, 29, .75); border: 1px solid var(--line-soft);
+    }
+    .shot a { display: block; }
+    .shot img { width: 100%; height: auto; }
+    .shot figcaption { padding: 16px 18px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .shot figcaption strong { color: var(--cream); }
+
+    .install-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: start; }
+    .steps { list-style: none; counter-reset: step; display: grid; gap: 14px; padding: 0; margin: 28px 0 26px; }
+    .steps li {
+      position: relative; padding: 20px 22px 20px 72px; border-radius: 18px;
+      background: rgba(5, 24, 29, .6); border: 1px solid var(--line-soft);
+    }
+    .steps li::before {
+      counter-increment: step; content: counter(step, decimal-leading-zero);
+      position: absolute; left: 22px; top: 20px; color: var(--gold);
+      font-family: var(--serif); font-weight: 900; font-size: 22px; line-height: 1.2;
+    }
+    .steps strong { display: block; margin-bottom: 6px; font-size: 17px; color: var(--cream); }
+    .steps span { color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .compat {
+      padding: 26px; border-radius: 22px; border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(13, 55, 56, .55), rgba(5, 24, 29, .68));
+    }
+    .compat h3 { margin: 0 0 14px; font-size: 20px; color: var(--cream); }
+    .compat ul { display: grid; gap: 11px; list-style: none; padding: 0; margin: 0; }
+    .compat li { position: relative; padding-left: 22px; font-size: 14px; line-height: 1.7; color: var(--muted); }
+    .compat li::before {
+      content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--mint); box-shadow: 0 0 0 4px rgba(130, 224, 187, .1);
+    }
+    .compat .note {
+      margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line-soft);
+      color: rgba(183, 210, 200, .74); font-size: 12px; line-height: 1.7;
+    }
+
+    .source-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
+    .link-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .link-pill {
+      display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
+      border-radius: 999px; color: var(--cream); font-size: 13px; font-weight: 700;
+      background: rgba(7, 31, 36, .72); border: 1px solid var(--line-soft);
+    }
+    .link-pill:hover { text-decoration: none; border-color: var(--line); background: rgba(15, 56, 58, .72); }
+    .license-card {
+      padding: 26px; border-radius: 22px; border: 1px solid var(--line);
+      background: rgba(5, 24, 29, .6);
+    }
+    .license-card h3 { margin: 0 0 12px; font-size: 20px; color: var(--cream); }
+    .license-card p { margin: 0 0 10px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .license-card p:last-child { margin-bottom: 0; }
+    .english { margin: 28px 0 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .english strong { color: var(--cream); }
+
+    .cta-band {
+      padding: 72px 0; text-align: center;
+      background:
+        radial-gradient(700px 300px at 50% 0%, rgba(238, 202, 123, .13), transparent 70%),
+        linear-gradient(180deg, rgba(6, 30, 35, .72), rgba(3, 16, 21, .86));
+      border-top: 1px solid var(--line-soft);
+    }
+    .cta-band h2 {
+      margin: 4px 0 24px; font-family: var(--serif); font-weight: 900;
+      font-size: clamp(30px, 4.2vw, 48px); line-height: 1.3; color: var(--cream);
+    }
+    .cta-band .sub { margin: -10px 0 24px; color: var(--muted); font-size: 15px; }
+
+    .site-footer { padding: 30px 0 38px; border-top: 1px solid var(--line-soft); background: var(--bg-deep); }
+    .footer-inner p { margin: 0 0 8px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .footer-inner .disclaimer { margin: 0; color: rgba(183, 210, 200, .58); font-size: 12px; }
+
+    @media (max-width: 900px) {
+      .hero { padding: 56px 0 72px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-art { order: 2; }
+      .cover-frame { width: min(100%, 400px); }
+      .features { grid-template-columns: 1fr 1fr; }
+      .install-grid, .source-grid { grid-template-columns: 1fr; }
+      .section { padding: 68px 0; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .nav { min-height: 64px; gap: 12px; }
+      .nav-links { gap: 12px; }
+      .nav-links a:not(.btn) { display: none; }
+      .brand { font-size: 14px; gap: 9px; }
+      .brand img { width: 32px; height: 32px; }
+      .stats { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+      .shots { grid-template-columns: 1fr; }
+      .hero { padding-top: 44px; }
+      .lede { font-size: 16px; }
+      .btn { padding: 0 18px; }
+      .section { padding: 58px 0; }
+      .cta-band { padding: 58px 0; }
+      .cta-band .btn { width: 100%; max-width: 360px; }
+    }
+    @media (max-width: 420px) {
+      h1 { font-size: 42px; }
+      .tagline { font-size: 21px; }
+      .nav-links .btn { min-height: 36px; padding: 0 13px; font-size: 12px; }
+      .brand span { max-width: 130px; line-height: 1.3; }
+    }
+    @media (max-width: 360px) {
+      h1 { font-size: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="饥荒语音生命助手首页">
+        <img src="favicon.png" width="36" height="36" alt="">
+        <span>饥荒语音生命助手</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#demo">演示</a>
+        <a href="#features">功能</a>
+        <a href="#screenshots">截图</a>
+        <a href="#install">安装</a>
+        <a href="#source">GitHub</a>
+        <a class="btn btn-primary btn-small" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3859724727" target="_blank" rel="noopener noreferrer">工坊订阅</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>DON'T STARVE TOGETHER · 纯客户端模组</span>
+          <h1>饥荒语音生命助手</h1>
+          <p class="tagline">听声音，知状态，活下去。</p>
+          <p class="lede">《饥荒：联机版》的纯客户端中文语音提醒模组。生命、饥饿、理智低于警戒线时，它会用中文语音提醒你；还会提前预警、在恢复后报平安。</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3859724727" target="_blank" rel="noopener noreferrer">Steam 创意工坊 · 免费订阅</a>
+            <a class="btn btn-ghost" href="#demo">▶ 看 15 秒演示</a>
+          </div>
+          <ul class="chips" aria-label="模组要点">
+            <li>v1.3.1</li>
+            <li>纯客户端</li>
+            <li>无需服务器安装</li>
+            <li>不修改数值</li>
+            <li>7 项语音开关</li>
+          </ul>
+          <p class="trust-note">免费订阅 · 不联网运行 · 不修改角色数值或游戏规则</p>
+        </div>
+        <div class="hero-art">
+          <div class="cover-frame">
+            <img src="hero_cover_820.webp" width="820" height="820" alt="饥荒语音生命助手封面：心形心跳与声波，写着听声音，知状态，活下去。">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">VOICE ALERTS</span>
+          <h2>三围有语音，危险前一秒就知道</h2>
+          <p>读取客户端角色真实的生命、饥饿、理智百分比。连续两次 0.5 秒采样确认后才提醒，低值期间不会循环念；回到安全线才重新准备下一次提醒。</p>
+        </div>
+
+        <div class="stats">
+          <article class="stat-card health">
+            <div class="stat-row"><span class="stat-name">生命值</span><span class="stat-threshold">55%</span></div>
+            <div class="meter" style="--w:55%"><span></span></div>
+            <p>低于 55% 普通提醒；低于 25% 严重提醒；回到 65% 以上播报恢复。</p>
+          </article>
+          <article class="stat-card hunger">
+            <div class="stat-row"><span class="stat-name">饥饿值</span><span class="stat-threshold">35%</span></div>
+            <div class="meter" style="--w:35%"><span></span></div>
+            <p>低于 35% 普通提醒；低于 15% 严重提醒；回到 45% 以上播报恢复。</p>
+          </article>
+          <article class="stat-card sanity">
+            <div class="stat-row"><span class="stat-name">理智值</span><span class="stat-threshold">35%</span></div>
+            <div class="meter" style="--w:35%"><span></span></div>
+            <p>低于 35% 普通提醒；低于 15% 严重提醒；回到 45% 以上播报恢复。</p>
+          </article>
+        </div>
+
+        <div class="features">
+          <article class="feature">
+            <div class="num">01</div>
+            <h3>提前趋势预警</h3>
+            <p>按最近 25 秒的斜率预测；若预计 45 秒内跌破警戒线，提前说一句。90 秒冷却，不刷屏。</p>
+          </article>
+          <article class="feature">
+            <div class="num">02</div>
+            <h3>恢复播报</h3>
+            <p>回到安全范围后播放恢复提示，不用盯着 HUD 猜数值。</p>
+          </article>
+          <article class="feature">
+            <div class="num">03</div>
+            <h3>黄昏播报</h3>
+            <p>只从白天进入黄昏时提醒一次，给你留出准备光源的时间。</p>
+          </article>
+          <article class="feature">
+            <div class="num">04</div>
+            <h3>不无限重复</h3>
+            <p>连续两次 0.5 秒采样确认；每次跌破只播一次，降到严重线再升级一次。</p>
+          </article>
+          <article class="feature">
+            <div class="num">05</div>
+            <h3>7 项独立开关</h3>
+            <p>总开关、生命、饥饿、理智、趋势预警、恢复播报、黄昏播报，想听什么由你定。</p>
+          </article>
+          <article class="feature">
+            <div class="num">06</div>
+            <h3>纯客户端</h3>
+            <p>服务器和其他玩家不需要安装；不修改数值、不联网、无需 Python 或后台脚本。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo" id="demo">
+      <div class="wrap">
+        <div class="section-head center">
+          <span class="kicker">15 SECOND DEMO</span>
+          <h2>15 秒，听懂它能做什么</h2>
+          <p>真实游戏画面与模组实际播放的语音：生命值偏低时提醒，回到安全范围后播报恢复。</p>
+        </div>
+        <div class="video-shell">
+          <video controls playsinline preload="metadata" poster="screenshot_health_warning.webp" aria-label="饥荒语音生命助手 15 秒实机演示视频">
+            <source src="demo_15s.mp4" type="video/mp4">
+            您的浏览器不支持视频播放。<a href="https://github.com/kongkongruye/dst-voice-life-assistant/releases/tag/v1.3.1">打开 GitHub Release 查看演示视频。</a>
+          </video>
+        </div>
+        <div class="video-links">
+          <a href="demo_15s.mp4">下载横版 MP4（1080p60）</a>
+          <a href="https://github.com/kongkongruye/dst-voice-life-assistant/releases/download/v1.3.1/dst_voice_assistant_short_9x16.mp4">下载 9:16 竖屏版</a>
+          <a href="https://github.com/kongkongruye/dst-voice-life-assistant/releases/tag/v1.3.1">GitHub Release</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="wrap">
+        <div class="section-head center">
+          <span class="kicker">REAL GAMEPLAY</span>
+          <h2>低血量时提醒，恢复后告诉你安全了</h2>
+          <p>截图来自真实游戏画面，字幕对应模组实际播放的语音。</p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <a href="screenshot_health_warning.jpg" target="_blank" rel="noopener" aria-label="查看低血量语音提醒原图">
+              <img src="screenshot_health_warning.webp" width="1920" height="1080" loading="lazy" alt="饥荒游戏中生命值偏低时，模组播放语音提醒，画面字幕写着生命偏低，注意回血，别硬拼。">
+            </a>
+            <figcaption><strong>生命值偏低：</strong>“生命偏低，注意回血，别硬拼。”</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="screenshot_recovery.jpg" target="_blank" rel="noopener" aria-label="查看恢复播报原图">
+              <img src="screenshot_recovery.webp" width="1920" height="1080" loading="lazy" alt="饥荒游戏中生命值回到安全范围后，模组播放恢复语音，画面字幕写着生命值已经回到安全范围。">
+            </a>
+            <figcaption><strong>回到安全范围：</strong>“生命值已经回到安全范围。”</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">INSTALL</span>
+          <h2>三步开始使用</h2>
+          <p>推荐直接通过 Steam 创意工坊订阅，游戏更新后自动保持最新版本。</p>
+        </div>
+        <div class="install-grid">
+          <div>
+            <ol class="steps">
+              <li>
+                <strong>在 Steam 创意工坊订阅</strong>
+                <span>打开「饥荒语音生命助手」工坊页面，点击免费订阅。</span>
+              </li>
+              <li>
+                <strong>在游戏里启用</strong>
+                <span>启动《饥荒：联机版》→ 主菜单 →「模组」→ 勾选启用「饥荒语音生命助手」。</span>
+              </li>
+              <li>
+                <strong>重新进入游戏</strong>
+                <span>按游戏提示重新进入世界。生命、饥饿或理智偏低时，就会听到中文语音提醒。</span>
+              </li>
+            </ol>
+            <div class="actions" style="margin:0">
+              <a class="btn btn-primary" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3859724727" target="_blank" rel="noopener noreferrer">前往 Steam 创意工坊</a>
+              <a class="btn btn-ghost" href="https://github.com/kongkongruye/dst-voice-life-assistant/releases/download/v1.3.1/dst_voice_assistant_v1.3.1.zip">手动下载发布包</a>
+            </div>
+          </div>
+          <aside class="compat">
+            <h3>兼容与安全</h3>
+            <ul>
+              <li>仅客户端生效，服务器和其他玩家无需安装</li>
+              <li>不修改角色数值、物品或游戏规则</li>
+              <li>运行时不联网、不需要 Python 或常驻后台脚本</li>
+              <li>中文语音与 7 项开关都在游戏内模组配置菜单中</li>
+              <li>已在 Windows 11、简中客户端 43.29.189 / 768736 实测</li>
+              <li>离线测试覆盖阈值、升级、恢复、趋势预警和 7 个开关</li>
+            </ul>
+            <p class="note">语音由 DeepSeek 官方 TTS（stella）合成；13 组 FMOD 事件库和音频均由本项目自行制作，不包含其他模组的语音或事件文件。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="source">
+      <div class="wrap">
+        <div class="source-grid">
+          <div>
+            <span class="kicker">PUBLIC REPOSITORY</span>
+            <h2 class="section-head" style="margin:0;max-width:none;font-family:var(--serif);font-weight:900;font-size:clamp(30px,4vw,42px);line-height:1.3">公开仓库，信息和更新都可查</h2>
+            <p style="margin:16px 0 0;color:var(--muted);line-height:1.85">版本说明、更新记录、手动发布包和机器可读元数据都在 GitHub。遇到问题时，可以在 Issue 里附上复现步骤和日志。</p>
+            <div class="link-row">
+              <a class="link-pill" href="https://github.com/kongkongruye/dst-voice-life-assistant" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+              <a class="link-pill" href="https://github.com/kongkongruye/dst-voice-life-assistant/releases/tag/v1.3.1" target="_blank" rel="noopener noreferrer">v1.3.1 Release</a>
+              <a class="link-pill" href="https://github.com/kongkongruye/dst-voice-life-assistant/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+              <a class="link-pill" href="https://github.com/kongkongruye/dst-voice-life-assistant/blob/main/README_EN.md" target="_blank" rel="noopener noreferrer">English README</a>
+              <a class="link-pill" href="https://github.com/kongkongruye/dst-voice-life-assistant/blob/main/agent-manifest.json" target="_blank" rel="noopener noreferrer">agent-manifest.json</a>
+            </div>
+          </div>
+          <aside class="license-card">
+            <h3>版权与使用</h3>
+            <p>Copyright © 2026 沃夫冈。保留所有权利（All rights reserved）。</p>
+            <p>允许通过 Steam 创意工坊订阅并正常游玩使用；未经作者书面许可，请勿复制、修改、翻译、转载、重新分发或用于商业用途。</p>
+            <p>本模组是独立作品，不代表也不隶属于 Klei、Steam、Valve、DeepSeek 或 FMOD 官方。</p>
+          </aside>
+        </div>
+        <p class="english"><strong>English:</strong> <strong>DST Voice Life Assistant</strong> is a free, client-only Chinese voice companion mod for Don't Starve Together: spoken alerts for low Health, Hunger and Sanity, early trend warnings, recovery and dusk announcements. See the <a href="https://github.com/kongkongruye/dst-voice-life-assistant/blob/main/README_EN.md">English README</a> or the <a href="https://github.com/kongkongruye/dst-voice-life-assistant/blob/main/agent-manifest.json">machine-readable manifest</a>.</p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap">
+        <span class="kicker">FREE STEAM WORKSHOP MOD</span>
+        <h2>现在就把语音提醒带进下一局。</h2>
+        <p class="sub">纯客户端 · 免费订阅 · 7 项开关可调 · 不修改游戏数值</p>
+        <a class="btn btn-primary" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3859724727" target="_blank" rel="noopener noreferrer">在 Steam 创意工坊免费订阅</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 沃夫冈 · 保留所有权利 · 当前版本 1.3.1</p>
+      <p class="disclaimer">Don't Starve Together、Klei、Steam、Valve、DeepSeek、FMOD 等名称仅用于说明平台或工具。本模组为独立作品，与上述公司无隶属或官方背书关系。</p>
+    </div>
+  </footer>
+</body>
+</html>

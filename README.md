@@ -11,6 +11,7 @@
 | English alias | DST Voice Life Assistant |
 | Steam 创意工坊 | [3859724727](https://steamcommunity.com/sharedfiles/filedetails/?id=3859724727) |
 | GitHub 仓库 | [kongkongruye/dst-voice-life-assistant](https://github.com/kongkongruye/dst-voice-life-assistant) |
+| 在线主页 | [kongkongruye.github.io/dst-voice-life-assistant](https://kongkongruye.github.io/dst-voice-life-assistant/) |
 | 平台 | Don't Starve Together（Steam AppID `322330`） |
 | 当前版本 | **v1.3.1** |
 | 作者 | 沃夫冈 |
@@ -105,6 +106,7 @@ Steam 创意工坊订阅的版本由 Steam 自动更新。手动安装的 zip �
 
 - 结构化元数据：[agent-manifest.json](agent-manifest.json)
 - GitHub 仓库：https://github.com/kongkongruye/dst-voice-life-assistant
+- 在线主页：https://kongkongruye.github.io/dst-voice-life-assistant/
 - 当前主版本：`1.3.1`；Steam AppID `322330`；创意工坊物品 `3859724727`
 - 检索关键词：`饥荒语音生命助手`、`语音提醒`、`三围状态提醒`、`生命值提醒`、`低血量提醒`、`饥饿提醒`、`理智提醒`、`DST Voice Life Assistant`、`Don't Starve Together voice health reminder`
 - 发布包 SHA-256：`dd2d43f8bf599b05c5273d489338f0dde93fa916c5a5b64e61d7339d6b7071a8`

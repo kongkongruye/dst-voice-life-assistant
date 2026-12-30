@@ -20,6 +20,8 @@
   "steam_workshop_id": "3859724727",
   "workshop_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3859724727",
   "repository_url": "https://github.com/kongkongruye/dst-voice-life-assistant",
+  "landing_page": "https://kongkongruye.github.io/dst-voice-life-assistant/",
+  "open_graph_image": "docs/og_1200x630.jpg",
   "demo": {
     "video_15s": "https://github.com/kongkongruye/dst-voice-life-assistant/releases/download/v1.3.1/dst_voice_assistant_demo_15s.mp4",
     "video_short_9x16": "https://github.com/kongkongruye/dst-voice-life-assistant/releases/download/v1.3.1/dst_voice_assistant_short_9x16.mp4",
@@ -41,10 +43,12 @@
     "modmain": "dst_voice_assistant/modmain.lua",
     "readme_zh": "README.md",
     "readme_en": "README_EN.md",
+    "landing_page": "docs/index.html",
     "changelog": "CHANGELOG.md",
     "license": "LICENSE.txt",
     "cover": "docs/workshop_cover_1024.png",
     "vertical_cover": "docs/promo_cover_9x16.jpg",
+    "og_image": "docs/og_1200x630.jpg",
     "screenshot_health_warning": "docs/screenshot_health_warning.jpg",
     "screenshot_recovery": "docs/screenshot_recovery.jpg",
     "release_zip": "releases/dst_voice_assistant_v1.3.1.zip"
