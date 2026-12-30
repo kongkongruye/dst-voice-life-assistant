@@ -12,6 +12,7 @@
 | Steam 创意工坊 | [3859724727](https://steamcommunity.com/sharedfiles/filedetails/?id=3859724727) |
 | GitHub 仓库 | [kongkongruye/dst-voice-life-assistant](https://github.com/kongkongruye/dst-voice-life-assistant) |
 | 在线主页 | [kongkongruye.github.io/dst-voice-life-assistant](https://kongkongruye.github.io/dst-voice-life-assistant/) |
+| 制作记录 | [低血量时它会开口提醒你：模组制作记录](https://kongkongruye.github.io/posts/dst-voice-life-assistant/) |
 | 平台 | Don't Starve Together（Steam AppID `322330`） |
 | 当前版本 | **v1.3.1** |
 | 作者 | 沃夫冈 |
