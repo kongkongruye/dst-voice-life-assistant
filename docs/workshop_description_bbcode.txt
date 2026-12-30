@@ -3,6 +3,8 @@
 
 [b]GitHub 仓库：[/b][url=https://github.com/kongkongruye/dst-voice-life-assistant]https://github.com/kongkongruye/dst-voice-life-assistant[/url]
 
+[b]15 秒实机演示与实机截图：[/b][url=https://github.com/kongkongruye/dst-voice-life-assistant/releases/tag/v1.3.1]GitHub Release v1.3.1[/url]
+
 [b]功能[/b]
 [list]
 [*]生命 / 饥饿 / 理智低于警戒线时语音提醒；严重过低会升级为更紧急的提醒
